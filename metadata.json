@@ -1,0 +1,6 @@
+{
+  "name": "Azulo",
+  "description": "Aplicativo de vídeos curtos com identidade azul, feed vertical contínuo, perfis, busca, notificações, personalização completa e painel de moderação e administração remoto.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

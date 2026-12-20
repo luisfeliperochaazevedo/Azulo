@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Azulo — Vídeos Curtos</title>
+    <meta name="description" content="Aplicativo de vídeos curtos com identidade visual limpa, feed vertical contínuo, perfis, busca, notificações, personalização completa e moderação em tempo real." />
+    <meta property="og:title" content="Azulo — Vídeos Curtos" />
+    <meta property="og:description" content="Feed vertical de vídeos curtos altamente configurável e com moderação completa." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#080e1a" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Azulo" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%icon.svg" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <script>
+      (function () {
+        try {
+          var light = {
+            claro: { bg: '#f8fbff', elevated: '#f1f5fe', text: '#0f172a', sec: '#334155', muted: '#64748b', border: 'rgba(15, 23, 42, 0.08)' },
+            neve: { bg: '#ffffff', elevated: '#f6f7f9', text: '#111318', sec: '#3f4552', muted: '#6b7280', border: 'rgba(15, 23, 42, 0.07)' },
+            creme: { bg: '#fdfbf7', elevated: '#f6f2ea', text: '#221c15', sec: '#53483b', muted: '#7d7061', border: 'rgba(66, 48, 28, 0.08)' },
+            menta: { bg: '#f7fdfb', elevated: '#eaf6f1', text: '#0e241b', sec: '#355447', muted: '#5c7d6e', border: 'rgba(12, 58, 40, 0.08)' }
+          };
+          var dark = {
+            noite: { bg: '#080e1a', surface: '#0f1729', elevated: '#16223b', text: '#f1f5fb' },
+            oceano: { bg: '#041326', surface: '#08203c', elevated: '#0e2e54', text: '#eef6ff' },
+            grafite: { bg: '#111214', surface: '#191b1f', elevated: '#23262c', text: '#f4f4f6' },
+            amoled: { bg: '#000000', surface: '#0a0c10', elevated: '#141820', text: '#f8fafc' }
+          };
+          var raw = localStorage.getItem('azulo_user_settings_v1');
+          var parsed = raw ? JSON.parse(raw) : null;
+          var theme = parsed && typeof parsed.theme === 'string' ? parsed.theme : 'noite';
+          var root = document.documentElement;
+          var metaScheme = document.querySelector('meta[name="color-scheme"]');
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (light[theme]) {
+            var lt = light[theme];
+            root.setAttribute('data-theme', theme);
+            root.classList.remove('dark');
+            root.style.colorScheme = 'only light';
+            root.style.backgroundColor = lt.bg;
+            root.style.color = lt.text;
+            root.style.setProperty('--bg-canvas', lt.bg);
+            root.style.setProperty('--bg-surface', '#ffffff');
+            root.style.setProperty('--bg-elevated', lt.elevated);
+            root.style.setProperty('--text-primary', lt.text);
+            root.style.setProperty('--text-secondary', lt.sec);
+            root.style.setProperty('--text-muted', lt.muted);
+            root.style.setProperty('--border-subtle', lt.border);
+            if (metaScheme) metaScheme.setAttribute('content', 'only light');
+            if (metaTheme) metaTheme.setAttribute('content', lt.bg);
+          } else {
+            var dk = dark[theme] ? theme : 'noite';
+            var dt = dark[dk];
+            root.setAttribute('data-theme', dk);
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+            root.style.backgroundColor = dt.bg;
+            root.style.color = dt.text;
+            root.style.setProperty('--bg-canvas', dt.bg);
+            root.style.setProperty('--bg-surface', dt.surface);
+            root.style.setProperty('--bg-elevated', dt.elevated);
+            root.style.setProperty('--text-primary', dt.text);
+            if (metaScheme) metaScheme.setAttribute('content', 'dark');
+            if (metaTheme) metaTheme.setAttribute('content', dt.bg);
+          }
+          if (parsed && typeof parsed.accent === 'string') {
+            root.setAttribute('data-accent', parsed.accent);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

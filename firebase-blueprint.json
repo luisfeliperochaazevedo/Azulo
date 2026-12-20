@@ -1,0 +1,244 @@
+{
+  "entities": {
+    "Profile": {
+      "title": "Profile",
+      "description": "Public user profile without PII",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "handle": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-z0-9_.]+$" },
+        "bio": { "type": "string", "maxLength": 240 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "isPrivate": { "type": "boolean" },
+        "allowComments": { "type": "boolean" },
+        "followersCount": { "type": "number" },
+        "followingCount": { "type": "number" },
+        "videosCount": { "type": "number" },
+        "likesReceived": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "suspended", "banned"] },
+        "strikeCount": { "type": "number" },
+        "bannedUntil": { "type": "string", "maxLength": 64 },
+        "banReason": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "handle", "status", "followersCount", "followingCount", "videosCount", "likesReceived", "strikeCount", "isPrivate", "allowComments", "createdAt", "updatedAt"]
+    },
+    "PrivateAccount": {
+      "title": "PrivateAccount",
+      "description": "Private PII and user customization settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "saveHistory": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "saveHistory", "updatedAt"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "Short vertical video post",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorHandle": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "authorPhoto": { "type": "string", "maxLength": 500 },
+        "caption": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "hashtags": { "type": "array", "description": "Up to 10 lowercase hashtags" },
+        "videoUrl": { "type": "string", "maxLength": 800 },
+        "posterUrl": { "type": "string", "maxLength": 800 },
+        "soundName": { "type": "string", "maxLength": 100 },
+        "durationSec": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["public", "followers", "removed"] },
+        "likesCount": { "type": "number" },
+        "dislikesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "favoritesCount": { "type": "number" },
+        "sharesCount": { "type": "number" },
+        "viewsCount": { "type": "number" },
+        "isPinned": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "reportCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "caption", "hashtags", "posterUrl", "visibility", "likesCount", "dislikesCount", "commentsCount", "favoritesCount", "sharesCount", "viewsCount", "isPinned", "isFeatured", "reportCount", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment on a video",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorHandle": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "authorPhoto": { "type": "string", "maxLength": 500 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["active", "removed"] },
+        "reportCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "authorId", "authorName", "authorHandle", "text", "status", "reportCount", "createdAt"]
+    },
+    "Interaction": {
+      "title": "Interaction",
+      "description": "User video interaction marker (like, dislike, favorite, history)",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "videoId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "caption": { "type": "string", "maxLength": 300 },
+        "posterUrl": { "type": "string", "maxLength": 800 },
+        "authorHandle": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "videoId", "createdAt"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "User follow relationship",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetHandle": { "type": "string", "maxLength": 32 },
+        "targetName": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "targetId", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User activity or moderation notification",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "type": { "type": "string", "enum": ["like", "comment", "follow", "favorite", "moderation", "appeal", "system"] },
+        "message": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "targetVideoId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "senderId", "senderName", "type", "message", "read", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Moderation report for video, comment, or user account",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterHandle": { "type": "string", "maxLength": 32 },
+        "targetType": { "type": "string", "enum": ["video", "comment", "user"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "parentVideoId": { "type": "string", "maxLength": 128 },
+        "targetOwnerId": { "type": "string", "maxLength": 128 },
+        "targetLabel": { "type": "string", "maxLength": 160 },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "details": { "type": "string", "maxLength": 500 },
+        "severity": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "status": { "type": "string", "enum": ["pending", "reviewed", "actioned", "dismissed"] },
+        "resolutionNote": { "type": "string", "maxLength": 300 },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "severity", "status", "createdAt", "updatedAt"]
+    },
+    "ModerationLog": {
+      "title": "ModerationLog",
+      "description": "Immutable log of moderation and admin actions",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorHandle": { "type": "string", "maxLength": 60 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetType": { "type": "string", "enum": ["video", "comment", "user", "report", "appeal", "config", "role"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetLabel": { "type": "string", "maxLength": 160 },
+        "reason": { "type": "string", "maxLength": 300 },
+        "automated": { "type": "boolean" },
+        "reverted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorHandle", "action", "targetType", "targetId", "reason", "automated", "reverted", "createdAt"]
+    },
+    "BanAppeal": {
+      "title": "BanAppeal",
+      "description": "User appeal requesting review of suspension or ban",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userHandle": { "type": "string", "maxLength": 60 },
+        "reason": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewNote": { "type": "string", "maxLength": 300 },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userHandle", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "RoleAssignment": {
+      "title": "RoleAssignment",
+      "description": "Privileged RBAC role document managed strictly by admins",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["admin", "moderator"] },
+        "handle": { "type": "string", "maxLength": 60 },
+        "assignedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "assignedBy", "createdAt", "updatedAt"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Remote platform settings and configurable auto-ban rules",
+      "type": "object",
+      "properties": {
+        "primaryModeratorName": { "type": "string", "maxLength": 80 },
+        "primaryModeratorHandle": { "type": "string", "maxLength": 40 },
+        "autoBanEnabled": { "type": "boolean" },
+        "maxStrikesBeforeSuspend": { "type": "number" },
+        "maxStrikesBeforeBan": { "type": "number" },
+        "suspendDurationHours": { "type": "number" },
+        "autoBanOnCriticalReports": { "type": "boolean" },
+        "criticalReportThreshold": { "type": "number" },
+        "allowUploads": { "type": "boolean" },
+        "allowCommentsGlobal": { "type": "boolean" },
+        "maintenanceMode": { "type": "boolean" },
+        "announcementText": { "type": "string", "maxLength": 240 },
+        "featuredHashtags": { "type": "array" },
+        "seeded": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["primaryModeratorName", "primaryModeratorHandle", "autoBanEnabled", "maxStrikesBeforeSuspend", "maxStrikesBeforeBan", "suspendDurationHours", "autoBanOnCriticalReports", "criticalReportThreshold", "allowUploads", "allowCommentsGlobal", "maintenanceMode", "updatedAt", "updatedBy"]
+    }
+  },
+  "firestore": {
+    "/profiles/{userId}": { "schema": { "$ref": "#/entities/Profile" }, "description": "Public creator profiles (no PII)" },
+    "/users/{userId}/private/{docId}": { "schema": { "$ref": "#/entities/PrivateAccount" }, "description": "Private PII and user settings" },
+    "/users/{userId}/likes/{videoId}": { "schema": { "$ref": "#/entities/Interaction" }, "description": "Videos liked by user" },
+    "/users/{userId}/dislikes/{videoId}": { "schema": { "$ref": "#/entities/Interaction" }, "description": "Videos disliked by user" },
+    "/users/{userId}/favorites/{videoId}": { "schema": { "$ref": "#/entities/Interaction" }, "description": "Videos saved by user" },
+    "/users/{userId}/history/{videoId}": { "schema": { "$ref": "#/entities/Interaction" }, "description": "Watched video history" },
+    "/users/{userId}/following/{targetId}": { "schema": { "$ref": "#/entities/Follow" }, "description": "Accounts followed by user" },
+    "/users/{userId}/notifications/{notificationId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "User notifications" },
+    "/videos/{videoId}": { "schema": { "$ref": "#/entities/Video" }, "description": "Short vertical videos" },
+    "/videos/{videoId}/comments/{commentId}": { "schema": { "$ref": "#/entities/Comment" }, "description": "Video comments" },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/Report" }, "description": "Moderation reports" },
+    "/moderation_logs/{logId}": { "schema": { "$ref": "#/entities/ModerationLog" }, "description": "Immutable moderation audit trail" },
+    "/ban_appeals/{appealId}": { "schema": { "$ref": "#/entities/BanAppeal" }, "description": "Ban and suspension review appeals" },
+    "/roles/{userId}": { "schema": { "$ref": "#/entities/RoleAssignment" }, "description": "Admin and moderator role assignments" },
+    "/config/{docId}": { "schema": { "$ref": "#/entities/PlatformConfig" }, "description": "Remote platform config and auto-ban rules" }
+  }
+}
